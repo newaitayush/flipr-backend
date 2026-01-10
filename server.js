@@ -24,16 +24,16 @@ app.use(cors()); // Allow requests from frontend (different port)
 app.use(express.json()); // Parse JSON data from requests
 app.use(express.urlencoded({ extended: true })); // Parse form data
 
+// Test route to check if server is running - MUST BE BEFORE API ROUTES
+app.get('/', (req, res) => {
+  res.json({ message: 'Welcome to Portfolio API' });
+});
+
 // API Routes - connect URLs to route files
 app.use('/api/projects', projectRoutes);
 app.use('/api/clients', clientRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/newsletter', newsletterRoutes);
-
-// Test route to check if server is running
-app.get('/', (req, res) => {
-  res.json({ message: 'Welcome to Portfolio API' });
-});
 
 // Set port from environment variable or use 5000
 const PORT = process.env.PORT || 5000;

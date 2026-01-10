@@ -5,7 +5,7 @@ const mongoose = require('mongoose');
 const connectDB = async () => {
   try {
     // Get MongoDB URI from environment variable or use default
-    const mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/portfolio';
+    const mongoURI = process.env.MONGODB_URI || 'mongodb+srv://flipperuser:AUKizqzLWubokwcj@ayush.luvq1.mongodb.net/portfolio?retryWrites=true&w=majority&appName=Ayush';
     
     // Check if URI exists
     if (!mongoURI) {
